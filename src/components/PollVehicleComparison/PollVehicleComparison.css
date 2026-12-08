@@ -9,7 +9,14 @@
   font-family: var(--font-body);
 }
 
-.poll-vehicle-comparison__heading { margin-bottom: var(--spacing-component-lg); }
+.poll-vehicle-comparison__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-component-lg);
+  margin-bottom: var(--spacing-component-lg);
+}
+.poll-vehicle-comparison__heading-copy { min-width: 0; flex: 1; }
 .poll-vehicle-comparison__heading p {
   margin: 0 0 var(--spacing-component-xs);
   color: var(--color-neutrals-4);
@@ -26,17 +33,66 @@
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
 }
-.poll-vehicle-comparison__heading > span {
+.poll-vehicle-comparison__heading-copy > span {
   display: block;
   margin-top: var(--spacing-component-xs);
   color: var(--color-neutrals-4);
   font-size: var(--font-size-sm);
 }
+.poll-vehicle-comparison__sponsor {
+  display: flex;
+  flex: 0 0 182px;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 52px;
+  padding: var(--spacing-button-xs);
+  border: 1px solid var(--color-neutrals-6);
+  border-radius: var(--border-radius-md);
+  background: var(--color-white);
+}
+.poll-vehicle-comparison__sponsor span {
+  color: var(--color-neutrals-4);
+  font-size: 9px;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: .13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.poll-vehicle-comparison__sponsor img {
+  display: block;
+  width: 100%;
+  height: var(--spacing-component-xl);
+  object-fit: contain;
+}
 
 .poll-vehicle-comparison__grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spacing-component-lg);
+}
+
+.poll-vehicle-comparison__versus {
+  position: absolute;
+  z-index: 2;
+  top: 25%;
+  left: 50%;
+  display: grid;
+  width: calc(var(--spacing-6) + var(--spacing-component-sm));
+  height: calc(var(--spacing-6) + var(--spacing-component-sm));
+  place-items: center;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: var(--spacing-component-xs) solid var(--color-white);
+  border-radius: var(--border-radius-md);
+  background: var(--color-black);
+  color: var(--color-white);
+  box-shadow: var(--shadow-depth-2);
+}
+.poll-vehicle-comparison__versus span {
+  transform: rotate(-45deg);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: var(--font-weight-bold);
 }
 
 .poll-vehicle-card {
@@ -46,6 +102,10 @@
   border-radius: var(--border-radius-md-lg);
   background: var(--color-white);
   box-shadow: var(--shadow-depth-2);
+}
+.poll-vehicle-card--selected {
+  border-color: var(--color-primary-1);
+  box-shadow: inset 0 0 0 var(--border-radius-xs) var(--color-primary-1), var(--shadow-depth-2);
 }
 
 .poll-vehicle-card__photo {
@@ -63,18 +123,36 @@
   transition: transform var(--transition-normal);
 }
 .poll-vehicle-card__photo:hover img { transform: scale(1.025); }
-.poll-vehicle-card__photo > span {
+.poll-vehicle-card__pick-banner {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  height: var(--spacing-4);
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary-1);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.poll-vehicle-card__photo-label {
   position: absolute;
   inset: auto 0 0;
   padding: var(--spacing-component-lg);
   background: linear-gradient(0deg, var(--color-gradient-overlay-start), transparent);
   color: var(--color-white);
   font-family: var(--font-heading);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
-  letter-spacing: .08em;
+  letter-spacing: 0;
+  line-height: var(--line-height-tight);
   text-shadow: var(--shadow-text-sm);
-  text-transform: uppercase;
 }
 
 .poll-vehicle-card__body { padding: var(--spacing-component-lg); }
@@ -86,17 +164,9 @@
   padding-bottom: var(--spacing-component-sm);
   border-bottom: 1px solid var(--color-neutrals-6);
 }
-.poll-vehicle-card__title-row h3 {
-  min-width: 0;
-  margin: 0;
-  color: var(--color-neutrals-1);
-  font-family: var(--font-heading);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
-}
+.poll-vehicle-card__rating-label { color: var(--color-neutrals-4); font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); text-transform: uppercase; }
 .poll-vehicle-card__rating { display: flex; flex: none; align-items: baseline; color: var(--color-neutrals-1); }
-.poll-vehicle-card__rating strong { font-size: var(--font-size-lg); line-height: 1; }
+.poll-vehicle-card__rating strong { font-size: var(--font-size-xl); line-height: 1; }
 .poll-vehicle-card__rating span { margin-left: var(--spacing-component-xs); font-size: var(--font-size-xs); }
 
 .poll-vehicle-card__specs { margin: 0; }
@@ -111,8 +181,9 @@
 .poll-vehicle-card__specs dt { color: var(--color-neutrals-4); font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); text-transform: uppercase; }
 .poll-vehicle-card__specs dd { margin: 0; color: var(--color-neutrals-2); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); text-align: right; }
 
-.poll-vehicle-card__link {
+.poll-vehicle-card__vote {
   display: flex;
+  width: 100%;
   min-height: 44px;
   align-items: center;
   justify-content: center;
@@ -122,15 +193,93 @@
   border-radius: var(--border-radius-sm);
   background: var(--color-primary-1);
   color: var(--color-white);
+  font-family: inherit;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
   text-align: center;
-  text-decoration: none;
+  cursor: pointer;
   transition: background var(--transition-fast), color var(--transition-fast);
 }
-.poll-vehicle-card__link:hover { background: var(--color-neutrals-2); border-color: var(--color-neutrals-2); }
-.poll-vehicle-card__link:focus-visible { outline: 2px solid var(--color-primary-1); outline-offset: 2px; }
+.poll-vehicle-card__vote:hover { background: var(--color-neutrals-2); border-color: var(--color-neutrals-2); }
+.poll-vehicle-card__vote:focus-visible { outline: 2px solid var(--color-primary-1); outline-offset: 2px; }
+
+.poll-vehicle-card__result-bar {
+  display: flex;
+  height: calc(var(--spacing-6) + var(--spacing-component-md));
+  margin-top: var(--spacing-component-md);
+  overflow: hidden;
+  border-radius: var(--border-radius-sm);
+  background: var(--color-neutrals-6);
+}
+.poll-vehicle-card__result-fill {
+  display: flex;
+  min-width: calc(var(--spacing-6) + var(--spacing-component-sm));
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-neutrals-5);
+  color: var(--color-white);
+  transition: width var(--transition-normal);
+}
+.poll-vehicle-card__result-fill strong { font-size: var(--font-size-base); font-weight: var(--font-weight-bold); }
+.poll-vehicle-card__result-bar--selected .poll-vehicle-card__result-fill { background: var(--color-primary-1); }
+.poll-vehicle-card__details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-component-sm);
+  margin-top: var(--spacing-component-md);
+  color: var(--color-primary-1);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: underline;
+}
+.poll-vehicle-card__details-link:hover { color: var(--color-neutrals-2); }
+.poll-vehicle-card__details-link:focus-visible { outline: 2px solid var(--color-primary-1); outline-offset: 3px; }
+
+.poll-vehicle-comparison__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-component-md);
+  margin-top: var(--spacing-component-xl);
+}
+.poll-vehicle-comparison__footer p {
+  margin: 0;
+  color: var(--color-neutrals-4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+.poll-vehicle-comparison__footer-meta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacing-component-md);
+}
+.poll-vehicle-comparison__footer-meta > span {
+  color: var(--color-neutrals-4);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+.poll-vehicle-comparison__reset {
+  padding: var(--spacing-button-xs);
+  border: 1px solid var(--color-neutrals-5);
+  border-radius: var(--border-radius-sm);
+  background: var(--color-white);
+  color: var(--color-neutrals-3);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+.poll-vehicle-comparison__reset:hover { border-color: var(--color-primary-1); color: var(--color-primary-1); }
+.poll-vehicle-comparison__reset:focus-visible { outline: 2px solid var(--color-primary-1); outline-offset: 2px; }
 
 @media (max-width: 620px) {
+  .poll-vehicle-comparison__heading { flex-direction: column; }
+  .poll-vehicle-comparison__sponsor { flex-basis: auto; min-height: var(--spacing-6); padding: var(--spacing-component-sm); }
+  .poll-vehicle-comparison__sponsor img { height: var(--spacing-component-xl); }
   .poll-vehicle-comparison__grid { grid-template-columns: minmax(0, 1fr); }
+  .poll-vehicle-comparison__versus { display: none; }
+  .poll-vehicle-comparison__footer { align-items: flex-start; flex-direction: column; }
 }

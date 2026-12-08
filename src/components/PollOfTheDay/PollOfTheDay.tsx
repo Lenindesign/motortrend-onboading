@@ -139,7 +139,18 @@ export const PollOfTheDay: React.FC<PollOfTheDayProps> = ({
     }));
   }, [selectedOption, previewBeforeVote, requireAuth, votes, storageKey, voteKey, pendingKey]);
 
-  const resetPoll = () => {
+  React.useEffect(() => {
+    const requestVote = (event: Event) => {
+      const optionId = (event as CustomEvent<unknown>).detail;
+      if (optionId !== 'bronco' && optionId !== 'wrangler') return;
+      handleVote(optionId);
+    };
+
+    window.addEventListener('motortrend-poll-vote-request', requestVote);
+    return () => window.removeEventListener('motortrend-poll-vote-request', requestVote);
+  }, [handleVote]);
+
+  const resetPoll = useCallback(() => {
     setVoteError('');
     try {
       localStorage.removeItem(storageKey);
@@ -156,7 +167,12 @@ export const PollOfTheDay: React.FC<PollOfTheDayProps> = ({
     window.dispatchEvent(new CustomEvent<PollUpdate>('motortrend-poll-update', {
       detail: { storageKey, votes: seedVotes, selectedOption: null },
     }));
-  };
+  }, [storageKey, voteKey, pendingKey]);
+
+  React.useEffect(() => {
+    window.addEventListener('motortrend-poll-reset-request', resetPoll);
+    return () => window.removeEventListener('motortrend-poll-reset-request', resetPoll);
+  }, [resetPoll]);
 
   const cancelAuthPrompt = () => {
     closeAuthPrompt();
@@ -254,7 +270,7 @@ export const PollOfTheDay: React.FC<PollOfTheDayProps> = ({
           <span className="poll-matchup__vote-count">
             {visibleSelectedOption && totalVotes >= 10 ? `${totalVotes.toLocaleString()} votes` : ''}
           </span>
-          {visibleSelectedOption && <button className="poll-matchup__reset" type="button" onClick={resetPoll}>Reset poll</button>}
+          {visibleSelectedOption && <button className="poll-matchup__reset" type="button" onClick={resetPoll}>Reset demo poll</button>}
         </div>
       </footer>
       {voteError && <p className="poll-matchup__error" role="alert">{voteError}</p>}
