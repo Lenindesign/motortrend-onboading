@@ -29,6 +29,7 @@ import StickyRateBar, { type RatingItem } from '../../components/StickyRateBar';
 import { Popover } from '../../components/atoms/Popover';
 import { LocalListingsSidebar, type LocalListing } from '../../components/LocalListingsSidebar';
 import { PollOfTheDay } from '../../components/PollOfTheDay/PollOfTheDay';
+import { PollVehicleComparison } from '../../components/PollVehicleComparison/PollVehicleComparison';
 import { BracketVotingV2 } from '../../components/BracketVotingV2/BracketVotingV2';
 import { VehicleContributionPrompts } from '../../components/VehicleContributionPrompts/VehicleContributionPrompts';
 import { VehicleRankingModule } from '../../components/VehicleRankingModule/VehicleRankingModule';
@@ -2043,6 +2044,7 @@ export const VehicleDetails: React.FC = () => {
           <div className="vehicle-details__content-poll">
             <PollOfTheDay variant="horizontal" />
           </div>
+          <PollVehicleComparison />
 
           {/* Trims and Pricing */}
           <div className="vehicle-details__trims">

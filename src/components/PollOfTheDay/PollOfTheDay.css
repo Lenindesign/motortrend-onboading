@@ -267,8 +267,23 @@
   line-height: 1.45;
 }
 .poll-matchup__error { margin: var(--spacing-component-sm) 0 0; color: var(--color-semantic-error-dark); font-size: 14px; }
-.poll-matchup__footer p { margin: 0; color: #696c75; font-size: 14px; font-weight: var(--font-weight-bold); }
-.poll-matchup__vote-count { flex: none; color: var(--poll-muted); font-size: 12px; font-weight: var(--font-weight-bold); }
+.poll-matchup__footer p { margin: 0; color: var(--color-neutrals-4); font-size: 14px; font-weight: var(--font-weight-bold); }
+.poll-matchup__footer-meta { display: flex; flex: none; align-items: center; gap: var(--spacing-component-md); }
+.poll-matchup__vote-count { color: var(--poll-muted); font-size: 12px; font-weight: var(--font-weight-bold); }
+.poll-matchup__reset {
+  padding: var(--spacing-button-xs);
+  border: 1px solid var(--color-neutrals-5);
+  border-radius: var(--border-radius-sm);
+  background: var(--color-white);
+  color: var(--color-neutrals-3);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+.poll-matchup__reset:hover { border-color: var(--poll-red); color: var(--poll-red); }
+.poll-matchup__reset:focus-visible { outline: 2px solid var(--poll-red); outline-offset: 2px; }
 
 .poll-matchup__sr-only {
   position: absolute;

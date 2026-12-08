@@ -40,7 +40,7 @@ type PollOfTheDayProps = {
 type PollUpdate = {
   storageKey: string;
   votes: Record<string, number>;
-  selectedOption: string;
+  selectedOption: string | null;
 };
 
 export const PollOfTheDay: React.FC<PollOfTheDayProps> = ({
@@ -139,6 +139,25 @@ export const PollOfTheDay: React.FC<PollOfTheDayProps> = ({
     }));
   }, [selectedOption, previewBeforeVote, requireAuth, votes, storageKey, voteKey, pendingKey]);
 
+  const resetPoll = () => {
+    setVoteError('');
+    try {
+      localStorage.removeItem(storageKey);
+      localStorage.removeItem(voteKey);
+      sessionStorage.removeItem(pendingKey);
+    } catch {
+      setVoteError('We couldn’t reset this poll. Please try again.');
+      return;
+    }
+
+    setVotes(seedVotes);
+    setSelectedOption(null);
+    setPendingOption(null);
+    window.dispatchEvent(new CustomEvent<PollUpdate>('motortrend-poll-update', {
+      detail: { storageKey, votes: seedVotes, selectedOption: null },
+    }));
+  };
+
   const cancelAuthPrompt = () => {
     closeAuthPrompt();
     if (!isAuthenticated && !authRedirectInProgress.current) {
@@ -231,9 +250,12 @@ export const PollOfTheDay: React.FC<PollOfTheDayProps> = ({
             ? `You voted for the ${visibleSelectedOption === 'bronco' ? 'Bronco' : 'Wrangler'}. ${leader} leads ${percentageFor(leaderId)} to ${percentageFor(leaderId === 'bronco' ? 'wrangler' : 'bronco')} percent.`
             : 'Choose a side to reveal how the community voted.'}
         </p>
-        <span className="poll-matchup__vote-count">
-          {visibleSelectedOption && totalVotes >= 10 ? `${totalVotes.toLocaleString()} votes` : ''}
-        </span>
+        <div className="poll-matchup__footer-meta">
+          <span className="poll-matchup__vote-count">
+            {visibleSelectedOption && totalVotes >= 10 ? `${totalVotes.toLocaleString()} votes` : ''}
+          </span>
+          {visibleSelectedOption && <button className="poll-matchup__reset" type="button" onClick={resetPoll}>Reset poll</button>}
+        </div>
       </footer>
       {voteError && <p className="poll-matchup__error" role="alert">{voteError}</p>}
       {!visibleSelectedOption && !previewBeforeVote && <p className="poll-matchup__auth-note">Sign in or create an account to vote. Results stay hidden until your vote is recorded.</p>}

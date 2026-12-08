@@ -2721,6 +2721,7 @@
 
 /* Trims */
 .vehicle-details__trims {
+  padding-top: var(--spacing-component-xl);
   margin-bottom: 48px;
 }
 
