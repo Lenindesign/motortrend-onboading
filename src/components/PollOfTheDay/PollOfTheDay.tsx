@@ -167,11 +167,14 @@ export const PollOfTheDay: React.FC<PollOfTheDayProps> = ({
       aria-labelledby={titleId}
     >
       <header className="poll-matchup__header">
-        <div>
-          <p className="poll-matchup__eyebrow">Today’s poll</p>
-          <h2 id={titleId}>Bronco or Wrangler?</h2>
+        <div className="poll-matchup__heading">
+          <h2 id={titleId}>Bronco vs. Wrangler</h2>
+          <p className="poll-matchup__dek">Pick your favorite off-roader.</p>
         </div>
-        <p className="poll-matchup__dek">Pick your favorite off-roader.</p>
+        <div className="poll-matchup__sponsor" aria-label="MotorTrend poll">
+          <span>Presented by</span>
+          <strong>MotorTrend</strong>
+        </div>
       </header>
 
       <fieldset className="poll-matchup__duel" aria-describedby={statusId}>
@@ -194,7 +197,6 @@ export const PollOfTheDay: React.FC<PollOfTheDayProps> = ({
                     <span className="poll-matchup__model">{option.model}</span>
                   </span>
                   {isSelected && <span className="poll-matchup__pick">✓ Your pick</span>}
-                  {!visibleSelectedOption && <span className="poll-matchup__action" aria-hidden="true">Vote {option.model}</span>}
                 </span>
                 <input
                   type="radio"
@@ -205,6 +207,7 @@ export const PollOfTheDay: React.FC<PollOfTheDayProps> = ({
                   onChange={() => handleVote(option.id)}
                   aria-label={`${option.make} ${option.model}${visibleSelectedOption ? `, ${percentage}% of votes${isSelected ? ', your choice' : ''}` : ', vote for this vehicle'}`}
                 />
+                {!visibleSelectedOption && <span className="poll-matchup__vote-button" aria-hidden="true"><span>Vote {option.make} {option.model}</span></span>}
                 {visibleSelectedOption && (
                   <span className="poll-matchup__result" aria-hidden="true">
                     <span className="poll-matchup__result-track">
