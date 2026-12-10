@@ -1,19 +1,12 @@
 import React from 'react';
 import { PollVehicleComparison } from '../../components/PollVehicleComparison/PollVehicleComparison';
 import { BracketVotingV2 } from '../../components/BracketVotingV2/BracketVotingV2';
+import { BrandPollSamples } from './BrandPollSamples';
 import './VotingExperiences.css';
 
 const VotingExperiences: React.FC = () => (
   <div className="voting-overview">
-    <header className="voting-overview__hero">
-      <p className="voting-overview__eyebrow">Product proposal · interactive walkthrough</p>
-      <h1>Turn vehicle debates into community participation</h1>
-      <p className="voting-overview__lede">
-        Polls invite a quick opinion. Brackets turn that same choice into a story readers can follow round by round.
-        Both use the same vehicle cards and MotorTrend visual language.
-      </p>
-      <a className="voting-overview__jump" href="#live-examples">Explore the live examples</a>
-    </header>
+    <BrandPollSamples />
 
     <section className="voting-overview__rationale" aria-labelledby="voting-rationale-title">
       <div className="voting-overview__section-heading">

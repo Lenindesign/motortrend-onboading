@@ -5,6 +5,99 @@
   color: var(--color-neutrals-2);
 }
 
+.brand-poll-showcase { width: min(calc(100vw - 64px), 1600px); margin: 0 0 var(--spacing-6) 50%; transform: translateX(-50%); }
+.brand-poll-showcase__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--spacing-4); margin: 0 0 var(--spacing-4); }
+.brand-poll-showcase__heading h2 { margin: 0; color: var(--color-neutrals-1); font-family: var(--font-heading); font-size: clamp(30px, 4vw, 48px); font-weight: var(--font-weight-bold); line-height: 1.08; letter-spacing: -.025em; }
+.brand-poll-showcase__heading > div > p:last-child { margin: var(--spacing-component-sm) 0 0; color: var(--color-neutrals-4); font-size: var(--font-size-md); line-height: var(--line-height-normal); }
+.brand-poll-showcase__eyebrow,
+.brand-poll-showcase__label { margin: 0 0 var(--spacing-component-xs); color: var(--color-neutrals-4); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); letter-spacing: .06em; text-transform: uppercase; }
+.brand-poll-showcase__label { flex: 0 0 auto; }
+.brand-poll-showcase__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: var(--spacing-component-lg); }
+.brand-poll {
+  --brand-poll-primary: var(--color-primary-1);
+  --brand-poll-selected: var(--color-neutrals-7);
+  --brand-poll-headline-font: var(--font-heading);
+  --brand-poll-body-font: var(--font-body);
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: var(--spacing-component-xl);
+  border: 1px solid var(--color-neutrals-6);
+  border-radius: var(--border-radius-md-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-depth-1);
+  color: var(--color-neutrals-2);
+  font-family: var(--brand-poll-body-font);
+}
+.brand-poll__brand-header { min-height: 48px; }
+.brand-poll__logo { display: block; width: auto; height: 29px; margin: 0 0 var(--spacing-component-xs); object-fit: contain; object-position: left center; }
+.brand-poll__logo--motortrend { width: 158px; }
+.brand-poll__logo--elle { width: 70px; }
+.brand-poll__logo--delish { width: 100px; }
+.brand-poll__brand-header p { margin: 0; color: var(--color-neutrals-4); font-size: 10px; font-weight: var(--font-weight-bold); line-height: 1.35; text-transform: uppercase; }
+.brand-poll__brand-header p span { padding: 0 3px; }
+.brand-poll__question { min-height: 58px; margin: var(--spacing-component-lg) 0 var(--spacing-component-xs); color: var(--color-neutrals-1); font-family: var(--brand-poll-headline-font); font-size: 21px; font-weight: 700; line-height: 1.12; letter-spacing: -.02em; }
+.brand-poll--elle .brand-poll__question { font-weight: 400; letter-spacing: 0; }
+.brand-poll--delish .brand-poll__question { font-weight: 700; letter-spacing: 0; }
+.brand-poll__prompt { margin: 0 0 var(--spacing-component-sm); color: var(--color-neutrals-4); font-size: 10px; font-weight: var(--font-weight-bold); text-transform: uppercase; }
+.brand-poll__matchup { gap: var(--spacing-component-sm); }
+.brand-poll__matchup .poll-vehicle-comparison__versus { top: 29%; width: 32px; height: 32px; border-width: 2px; border-radius: 4px; }
+.brand-poll__matchup .poll-vehicle-comparison__versus span { font-size: 9px; }
+.brand-poll .vehicle-matchup-card { --brand-poll-button-radius: var(--border-radius-sm); display: flex; flex-direction: column; box-shadow: var(--shadow-depth-1); }
+.brand-poll .vehicle-matchup-card--selected { border-color: var(--brand-poll-primary); }
+.brand-poll .vehicle-matchup-card__photo { flex: 0 0 auto; }
+.brand-poll .vehicle-matchup-card__photo-label { padding: 8px; }
+.brand-poll .vehicle-matchup-card__photo-label > span { font-size: 8px; }
+.brand-poll .vehicle-matchup-card__photo-label strong { display: -webkit-box; overflow: hidden; font-size: 13px; line-height: 1.1; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.brand-poll .vehicle-matchup-card__pick-banner { height: 28px; font-size: 10px; }
+.brand-poll .vehicle-matchup-card__body { display: flex; flex: 1; flex-direction: column; padding: 8px; }
+.brand-poll .vehicle-matchup-card__specs > div { gap: 4px; padding: 6px 0; }
+.brand-poll .vehicle-matchup-card__specs dt { font-size: 8px; }
+.brand-poll .vehicle-matchup-card__specs dd { font-size: 10px; }
+.brand-poll .vehicle-matchup-card__vote { min-height: 34px; margin-top: auto; padding: 5px; font-size: 11px; }
+.brand-poll .vehicle-matchup-card__result-bar { height: 30px; margin-top: auto; }
+.brand-poll .vehicle-matchup-card__result-fill { min-width: 40px; }
+.brand-poll .vehicle-matchup-card__result-fill strong { font-size: 11px; }
+.brand-poll .vehicle-matchup-card__result-meta { font-size: 9px; }
+.brand-poll__note { min-height: 44px; margin: var(--spacing-component-md) 0 0; color: var(--color-neutrals-4); font-size: 11px; line-height: 1.4; }
+.brand-poll__source { display: block; width: fit-content; margin-top: var(--spacing-component-sm); color: var(--brand-poll-primary); font-size: 11px; font-weight: var(--font-weight-bold); line-height: 1.4; text-decoration: underline; text-underline-offset: 2px; }
+.brand-poll__source:hover { text-decoration-thickness: 2px; }
+.brand-poll__footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 12px; margin-top: var(--spacing-component-md); color: var(--color-neutrals-4); font-size: 11px; line-height: 1.35; }
+.brand-poll__footer p { margin: 0; }
+.brand-poll__footer strong { color: var(--brand-poll-primary); }
+.brand-poll__footer > span { white-space: nowrap; }
+.brand-poll-showcase__text-set { margin-top: var(--spacing-5); }
+.brand-poll-showcase__text-set > header { max-width: 800px; margin-bottom: var(--spacing-component-xl); }
+.brand-poll-showcase__text-set > header .brand-poll-showcase__eyebrow { color: var(--color-primary-1); }
+.brand-poll-showcase__text-set > header h3 { margin: 0; color: var(--color-neutrals-1); font-family: var(--font-heading); font-size: clamp(24px, 3vw, 34px); line-height: 1.12; }
+.brand-poll-showcase__text-set > header > p:last-child { margin: var(--spacing-component-sm) 0 0; color: var(--color-neutrals-4); font-size: var(--font-size-base); line-height: var(--line-height-normal); }
+.brand-poll--text .brand-poll__question { min-height: 58px; }
+.brand-poll__text-options { display: grid; gap: 7px; margin: 0; padding: 0; border: 0; }
+.brand-poll__text-option { display: block; overflow: hidden; border: 1px solid var(--color-neutrals-6); border-radius: var(--border-radius-sm); background: var(--color-white); color: var(--color-neutrals-2); cursor: pointer; }
+.brand-poll__text-option:focus-within { outline: 2px solid var(--brand-poll-primary); outline-offset: 2px; }
+.brand-poll__text-option.is-selected { border-color: var(--brand-poll-primary); background: var(--brand-poll-selected); box-shadow: inset 0 0 0 1px var(--brand-poll-primary); }
+.brand-poll__text-option.has-results { cursor: default; }
+.brand-poll__text-option input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; }
+.brand-poll__text-option-copy { display: flex; min-height: 38px; align-items: center; gap: 9px; padding: 0 10px; }
+.brand-poll__radio { display: inline-block; width: 15px; height: 15px; flex: 0 0 15px; border: 1.5px solid var(--color-neutrals-4); border-radius: var(--border-radius-full); background: var(--color-white); }
+.brand-poll__text-option.is-selected .brand-poll__radio { border-color: var(--brand-poll-primary); background: var(--brand-poll-primary); box-shadow: inset 0 0 0 3px var(--color-white); }
+.brand-poll__text-option-label { flex: 1; min-width: 0; font-size: 13px; font-weight: var(--font-weight-medium); line-height: 1.25; }
+.brand-poll__text-option-label strong { color: var(--brand-poll-primary); font-weight: var(--font-weight-bold); }
+.brand-poll__text-option-percent { flex: 0 0 auto; font-size: 13px; }
+.brand-poll__text-option-track { display: block; height: 4px; margin: 0 10px 7px; overflow: hidden; border-radius: var(--border-radius-full); background: var(--color-neutrals-6); }
+.brand-poll__text-option-track > span { display: block; height: 100%; border-radius: inherit; background: var(--color-neutrals-5); }
+.brand-poll__text-option.is-vote .brand-poll__text-option-track > span { background: var(--brand-poll-primary); }
+.brand-poll__submit { min-width: 112px; min-height: 40px; align-self: flex-start; margin-top: var(--spacing-component-md); padding: 0 22px; border: 1px solid var(--brand-poll-primary); border-radius: var(--brand-poll-button-radius, var(--border-radius-sm)); background: var(--brand-poll-primary); color: var(--color-white); cursor: pointer; font-family: var(--brand-poll-body-font); font-size: 13px; font-weight: var(--brand-poll-button-weight, var(--font-weight-bold)); letter-spacing: var(--brand-poll-button-tracking, normal); }
+.brand-poll__submit:hover:not(:disabled) { filter: brightness(.9); }
+.brand-poll__submit:disabled { opacity: .5; cursor: not-allowed; }
+.brand-poll__text-status { margin: var(--spacing-component-md) 0 0; color: var(--color-neutrals-4); font-size: 11px; line-height: 1.4; }
+.brand-poll__text-status strong { color: var(--brand-poll-primary); }
+.brand-poll-showcase__discussion { margin-top: var(--spacing-4); }
+.brand-poll-showcase__discussion .brand-poll-showcase__eyebrow { margin-bottom: var(--spacing-component-xs); }
+.brand-poll-showcase__discussion h3 { max-width: 1100px; margin: 0; color: var(--color-neutrals-2); font-size: var(--font-size-md); font-weight: var(--font-weight-bold); line-height: var(--line-height-normal); }
+.brand-poll-showcase__discussion > p:not(.brand-poll-showcase__eyebrow) { margin: var(--spacing-component-sm) 0; color: var(--color-neutrals-4); font-size: var(--font-size-sm); line-height: var(--line-height-normal); }
+.brand-poll-showcase__discussion small { color: var(--color-neutrals-4); font-size: var(--font-size-xs); }
+
 .voting-overview__hero {
   padding: clamp(var(--spacing-4), 6vw, var(--spacing-6));
   border: 1px solid var(--color-neutrals-6);
@@ -128,10 +221,17 @@
   .voting-overview { padding: var(--spacing-4) var(--spacing-2); }
   .voting-overview__value-grid { grid-template-columns: minmax(0, 1fr); }
   .voting-overview__value-grid article { padding: var(--spacing-component-lg); }
+  .brand-poll-showcase__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand-poll:last-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 600px) {
   .voting-overview__logic-grid { grid-template-columns: minmax(0, 1fr); }
   .voting-overview__hero { padding: var(--spacing-component-xl); }
   .voting-overview__lede { font-size: var(--font-size-base); }
+  .brand-poll-showcase__heading { display: block; }
+  .brand-poll-showcase__label { display: inline-block; margin-top: var(--spacing-component-md); }
+  .brand-poll-showcase__grid { grid-template-columns: minmax(0, 1fr); }
+  .brand-poll:last-child { grid-column: auto; }
+  .brand-poll { padding: var(--spacing-component-lg); }
 }

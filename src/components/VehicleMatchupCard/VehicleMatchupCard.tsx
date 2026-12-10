@@ -9,6 +9,7 @@ export type VehicleMatchupCardProps = {
   photoEyebrow?: string;
   image?: string;
   imageAlt?: string;
+  imageTransform?: string;
   imageHref?: string;
   selected?: boolean;
   bannerLabel?: string;
@@ -30,6 +31,7 @@ export const VehicleMatchupCard: React.FC<VehicleMatchupCardProps> = ({
   photoEyebrow,
   image,
   imageAlt = '',
+  imageTransform,
   imageHref,
   selected = false,
   bannerLabel,
@@ -47,7 +49,7 @@ export const VehicleMatchupCard: React.FC<VehicleMatchupCardProps> = ({
 }) => {
   const photoContent = (
     <>
-      {image ? <img src={image} alt={imageAlt} loading="lazy" /> : <span className="vehicle-matchup-card__photo-empty" aria-hidden="true" />}
+      {image ? <img src={image} alt={imageAlt} loading="lazy" style={imageTransform ? { transform: imageTransform } : undefined} /> : <span className="vehicle-matchup-card__photo-empty" aria-hidden="true" />}
       {bannerLabel && <span className="vehicle-matchup-card__pick-banner">{bannerLabel}</span>}
       <span className="vehicle-matchup-card__photo-label">
         {photoEyebrow && <span>{photoEyebrow}</span>}

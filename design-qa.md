@@ -50,3 +50,17 @@ No actionable P0, P1, or P2 differences remain. The reference link itself was un
 - P3: add category-specific subcategory datasets when editorial ranking data expands beyond the current three live entries.
 
 final result: passed
+
+## Brand poll samples design QA
+
+- Route: `/voting-experiences`.
+- Reference: user-provided “One poll pattern, three ways to use it” screenshot.
+- Viewport review: desktop in-app browser, approximately 1770 × 1315 CSS px.
+- The showcase spans the available desktop width and presents MotorTrend, ELLE, and Delish in equal cards. At narrow widths it reflows to two columns, then one column.
+- All six contenders use the shared `VehicleMatchupCard` component, specs list, vote control, selection state, and result bar used by the MotorTrend matchup module. Each brand sample uses the same two-card grid and VS divider.
+- MotorTrend uses the existing local SVG logo and Bronco/Wrangler images. ELLE and Delish use the official Hearst design system SVG logos copied into `src/assets/brands/`, plus contextual Hearst Plus fashion and food images in `public/images/brand-poll/`.
+- Pilot tokens applied: ELLE `#000000`, `#F5F5F4`, `#F0EDE6`; Delish `#004685`, `#FFC035`, `#FF553E`, `#ADCF21`, `#66CECF`, `#C6E9F0`, `#EBF7FC`, `#278090`. The shared card inherits each brand’s primary accent, selected surface, typography, and button treatment.
+- Interaction reviewed: a vote reveals the sample results in-place and highlights the selected contender. Result percentages and vote counts are demonstration data.
+- Hearst Plus type: ELLE uses Modern MT Pro for headlines and Neue Haas Unica Pro for body/UI; Delish uses TT Commons Pro. The licensed font files are not present in the repository, so CSS names these families first and uses close system sans/serif fallbacks where needed.
+- Logo source: official ELLE and Delish SVGs from the Hearst design system logo set. The MotorTrend mark remains the existing local logo asset.
+- Build: `npm run build` passed. Existing Vite warnings about chunk size and mixed static/dynamic imports remain.
