@@ -142,11 +142,29 @@
 .bv2__h2h .vehicle-matchup-card__photo-label > span { font-size: var(--font-size-xs); }
 .bv2__h2h .vehicle-matchup-card__photo-label strong { font-size: var(--font-size-lg); }
 .bv2__h2h .vehicle-matchup-card__vote { margin-top: var(--spacing-component-md); }
-.bv2__champion { display: grid; justify-items: center; gap: var(--spacing-component-md); margin-top: var(--spacing-component-xl); }
-.bv2__champion-card { width: min(100%, 620px); }
+.bv2__champion {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-component-lg);
+  margin-top: var(--spacing-component-xl);
+  padding: var(--spacing-component-xl);
+  border: 1px solid var(--bv2-line);
+  border-radius: var(--border-radius-md-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-depth-2);
+}
+.bv2__champion-heading { display: flex; width: min(100%, 620px); align-items: center; gap: var(--spacing-component-md); }
+.bv2__champion-icon { display: grid; width: var(--spacing-5); height: var(--spacing-5); flex: 0 0 auto; place-items: center; border-radius: var(--border-radius-pill); background: color-mix(in srgb, var(--color-primary-1) 12%, var(--color-white)); color: var(--color-primary-1); }
+.bv2__champion-kicker { display: block; margin-bottom: var(--spacing-component-xs); color: var(--color-primary-1); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); letter-spacing: .12em; text-transform: uppercase; }
+.bv2__champion-heading h3 { margin: 0; color: var(--color-neutrals-2); font-family: var(--font-heading); font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); }
+.bv2__champion-heading p { margin: var(--spacing-component-xs) 0 0; color: var(--bv2-muted); font-size: var(--font-size-sm); }
+.bv2__champion-card { display: grid; width: min(100%, 860px); grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: stretch; }
+.bv2__champion-card .vehicle-matchup-card__photo { min-height: 320px; aspect-ratio: auto; }
+.bv2__champion-card .vehicle-matchup-card__body { display: flex; flex-direction: column; justify-content: center; padding: var(--spacing-component-xl); }
+.bv2__champion-card .vehicle-matchup-card__pick-banner { top: var(--spacing-component-md); left: var(--spacing-component-md); width: auto; height: auto; padding: var(--spacing-component-xs) var(--spacing-component-md); border-radius: var(--border-radius-pill); letter-spacing: 0; }
+.bv2__champion-card .vehicle-matchup-card__result-fill { background: var(--color-primary-1); }
 .bv2__champion-next { display: flex; width: min(100%, 620px); align-items: center; justify-content: space-between; gap: var(--spacing-component-md); padding-top: var(--spacing-component-md); border-top: 1px solid var(--bv2-line); }
 .bv2__champion-next span { color: var(--bv2-muted); font-size: 13px; }
-.bv2__champion-card .vehicle-matchup-card__pick-banner { letter-spacing: 0; }
 
 .bv2__vs {
   position: absolute;
@@ -389,6 +407,11 @@
   .bv2__sponsor img { height: var(--spacing-component-md); }
   .bv2__top-actions .bv2__ghost { min-height: 40px; padding-inline: var(--spacing-component-sm); font-size: 11px; }
   .bv2__title { font-size: var(--font-size-lg); }
+  .bv2__champion { padding: var(--spacing-component-lg); }
+  .bv2__champion-heading h3 { font-size: var(--font-size-md); }
+  .bv2__champion-card { grid-template-columns: minmax(0, 1fr); }
+  .bv2__champion-card .vehicle-matchup-card__photo { min-height: 0; aspect-ratio: 16 / 9; }
+  .bv2__champion-card .vehicle-matchup-card__body { padding: var(--spacing-component-lg); }
   .bv2__h2h { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .bv2__vs { top: 50%; }
   .bv2__photo img,

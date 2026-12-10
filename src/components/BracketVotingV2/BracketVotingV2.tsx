@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Bell, CaretDown, Check, CheckCircle, TreeStructure, X } from '@phosphor-icons/react';
+import { ArrowRight, Bell, CaretDown, Check, CheckCircle, TreeStructure, Trophy, X } from '@phosphor-icons/react';
 import { ModalShell } from '../atoms/ModalShell';
 import { VehicleMatchupCard } from '../VehicleMatchupCard/VehicleMatchupCard';
 import { AuthPromptModal } from '../AuthPromptModal';
@@ -580,6 +580,14 @@ export const BracketVotingV2: React.FC = () => {
 
       {champion && (
         <div className="bv2__champion" role="status">
+          <div className="bv2__champion-heading">
+            <span className="bv2__champion-icon"><Trophy size={22} weight="fill" aria-hidden="true" /></span>
+            <div>
+              <span className="bv2__champion-kicker">Final result</span>
+              <h3>{champion.mine ? 'Your pick is the F-Series champion' : 'The F-Series champion'}</h3>
+              <p>Chosen by the community after four rounds.</p>
+            </div>
+          </div>
           <VehicleMatchupCard
             className="bv2__champion-card"
             photoEyebrow="Ford F-Series"
@@ -587,7 +595,7 @@ export const BracketVotingV2: React.FC = () => {
             image={champion.generation.image}
             imageAlt={champion.generation.imageAlt || `${champion.generation.years} Ford F-Series`}
             selected={champion.mine}
-            bannerLabel={champion.mine ? 'Champion · Your Pick' : 'Champion'}
+            bannerLabel="Winner"
             specs={[
               { label: 'Era', value: champion.generation.name },
               { label: 'Model years', value: champion.generation.years },
