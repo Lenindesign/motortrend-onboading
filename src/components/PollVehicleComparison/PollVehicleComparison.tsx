@@ -75,7 +75,7 @@ export const PollVehicleComparison: React.FC = () => {
   const selectedVehicle = comparisonVehicles.find((vehicle) => vehicle.id === pollState.selectedOption);
 
   return (
-  <section className="poll-vehicle-comparison" aria-labelledby="poll-vehicle-comparison-title">
+  <section id="vehicle-comparison-poll" className="poll-vehicle-comparison" aria-labelledby="poll-vehicle-comparison-title">
     <header className="poll-vehicle-comparison__heading">
       <div className="poll-vehicle-comparison__heading-copy">
         <p>Vehicle comparison</p>

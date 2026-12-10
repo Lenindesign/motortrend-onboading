@@ -62,6 +62,7 @@ export const GlobalFooter: React.FC<GlobalFooterProps> = ({
     { label: 'Profile Docs', path: '/docs/profile' },
     { label: 'Design System', path: '/design-system' },
     { label: 'Atomic Design Audit', path: '/documentation/atomic-design-audit' },
+    { label: 'Voting Polls & Brackets', path: '/voting-experiences' },
     { label: 'Top Ten Management', path: '/top-ten-management' },
     { label: 'Journey Builder', path: '/journey-builder' },
     { label: 'Rate Your Car', path: '/rate-your-car' },

@@ -39,6 +39,8 @@ import ProfileDocumentation from './pages/ProfileDocumentation';
 import DesignSystemReference from './pages/DesignSystemReference';
 import Sitemap from './pages/Sitemap';
 import AtomicDesignAudit from './pages/AtomicDesignAudit';
+import VotingExperiences from './pages/VotingExperiences';
+import F150History from './pages/F150History';
 import TopTenManagement from './pages/TopTenManagement/TopTenManagement';
 import { JourneyBuilder } from './pages/JourneyBuilder';
 import { Events, EventsCommunity } from './pages/Events';
@@ -172,6 +174,7 @@ function App() {
               <Route path="/vehicles/:year/:make/:model" element={<VehicleDetails />} />
               
               {/* Article Page */}
+              <Route path="/reviews/ford-f-150-from-1948-to-2021" element={<F150History />} />
               <Route path="/article/:slug" element={<Article />} />
               <Route path="/articles/:slug" element={<Article />} />
               
@@ -187,6 +190,7 @@ function App() {
               <Route path="/docs/design-system" element={<DesignSystemReference />} />
               <Route path="/documentation/atomic-design-audit" element={<AtomicDesignAudit />} />
               <Route path="/docs/atomic-design-audit" element={<AtomicDesignAudit />} />
+              <Route path="/voting-experiences" element={<VotingExperiences />} />
               
               {/* Sitemap */}
               <Route path="/sitemap" element={<Sitemap />} />

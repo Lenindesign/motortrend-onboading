@@ -153,7 +153,7 @@
   background: var(--color-white);
   box-shadow: var(--shadow-depth-2);
 }
-.bv2__champion-heading { display: flex; width: min(100%, 620px); align-items: center; gap: var(--spacing-component-md); }
+.bv2__champion-heading { display: flex; width: min(100%, 860px); align-items: center; gap: var(--spacing-component-md); }
 .bv2__champion-icon { display: grid; width: var(--spacing-5); height: var(--spacing-5); flex: 0 0 auto; place-items: center; border-radius: var(--border-radius-pill); background: color-mix(in srgb, var(--color-primary-1) 12%, var(--color-white)); color: var(--color-primary-1); }
 .bv2__champion-kicker { display: block; margin-bottom: var(--spacing-component-xs); color: var(--color-primary-1); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); letter-spacing: .12em; text-transform: uppercase; }
 .bv2__champion-heading h3 { margin: 0; color: var(--color-neutrals-2); font-family: var(--font-heading); font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); }
