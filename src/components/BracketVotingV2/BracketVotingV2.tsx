@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Bell, CaretDown, Check, CheckCircle, TreeStructure, X } from '@phosphor-icons/react';
 import { ModalShell } from '../atoms/ModalShell';
+import { VehicleMatchupCard } from '../VehicleMatchupCard/VehicleMatchupCard';
 import { AuthPromptModal } from '../AuthPromptModal';
 import { useAuth } from '../../contexts/AuthContext';
 import { getAutosUgcBracketPreview } from '../../services/autosUgcBracketPreview';
@@ -51,7 +52,6 @@ const pendingReminderKey = `motortrend-bracket-pending-reminder:${bracket.id}`;
 const reminderVisitKey = `motortrend-bracket-reminder-visit:${bracket.id}`;
 const emptyState: LocalState = { picks: {}, localVotes: {}, reminders: {}, returnTracked: {} };
 
-const formatVotes = (value: number) => new Intl.NumberFormat('en-US').format(value);
 const formatDay = (iso: string) => new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric' }).format(new Date(iso));
 const formatShortDay = (iso: string) => new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).format(new Date(iso));
 
@@ -301,12 +301,6 @@ export const BracketVotingV2: React.FC = () => {
     track('bracket_round_complete', { roundNumber: openRound.number });
   };
 
-  const jumpTo = (target: number) => {
-    lockPending();
-    setView('voting');
-    setMatchIndex(target);
-  };
-
   let status = 'Tap a truck to cast your vote.';
   if (current && outcome && selected) {
     const myPercent = selected === current.first.id ? outcome.firstPercent : outcome.secondPercent;
@@ -408,27 +402,54 @@ export const BracketVotingV2: React.FC = () => {
     <section className="bv2" id="bracket" aria-labelledby={`${uid}-title`}>
       <div className="bv2__topline">
         <span className="bv2__eyebrow">Bracket voting</span>
-        <button type="button" className="bv2__ghost" onClick={() => setIsFullBracketOpen(true)} ref={fullBracketTriggerRef}>
-          <TreeStructure size={16} aria-hidden="true" />
-          View full bracket
-        </button>
+        <div className="bv2__top-actions">
+          <div className="bv2__sponsor" aria-label="Presented by AutoZone">
+            <span>Presented by</span>
+            <img src="/images/autozone-sponsor.png" alt="AutoZone" />
+          </div>
+          <button type="button" className="bv2__ghost" onClick={() => setIsFullBracketOpen(true)} ref={fullBracketTriggerRef}>
+            <TreeStructure size={16} aria-hidden="true" />
+            View full bracket
+          </button>
+        </div>
       </div>
       <h2 id={`${uid}-title`} className="bv2__title">{bracket.title}</h2>
       {view !== 'strip' && (
-        <p className="bv2__intro">America’s best-selling truck for 49 consecutive years. Vote through 14 generations and choose your champion.</p>
+        <p className="bv2__intro">Choose a truck in each head-to-head matchup. Community votes decide who advances through four rounds until one generation is crowned champion. A new round opens each week.</p>
       )}
 
-      <div className="bv2__progress" aria-label="Bracket progress">
+      <div className="bv2__progress" role="group" aria-label="Bracket round progress">
         {bracket.rounds.map((round) => {
           const status = roundPhase(round, now);
+          const matchupCount = round.matchups?.length ?? 0;
+          const votedMatchups = new Set(
+            (round.matchups ?? [])
+              .filter((matchup) => local.picks[matchup.id] || pending?.matchupId === matchup.id)
+              .map((matchup) => matchup.id),
+          ).size;
+          const progressPercent = status === 'closed'
+            ? 100
+            : status === 'open' && matchupCount > 0
+              ? Math.round((votedMatchups / matchupCount) * 100)
+              : 0;
           return (
-            <span
+            <div
               key={round.id}
-              className={`${status === 'open' ? 'is-current' : ''} ${status === 'closed' ? 'is-complete' : ''}`}
+              className={`bv2__round-step ${status === 'open' ? 'is-current' : ''} ${status === 'closed' ? 'is-complete' : ''}`}
               aria-current={status === 'open' ? 'step' : undefined}
             >
-              {round.label}
-            </span>
+              <span className="bv2__round-label">{round.label}</span>
+              <span
+                className="bv2__round-track"
+                role="progressbar"
+                aria-label={`${round.label} progress`}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={progressPercent}
+              >
+                <span className="bv2__round-fill" style={{ width: `${progressPercent}%` }} />
+              </span>
+            </div>
           );
         })}
       </div>
@@ -450,29 +471,6 @@ export const BracketVotingV2: React.FC = () => {
 
       {openRound && view === 'voting' && current && outcome && (
         <div className="bv2__voting">
-          <div className="bv2__match-meta">
-            <div className="bv2__match-heading">
-              <span className="bv2__match-label">{openRound.label} · Matchup {index + 1} of {matchups.length}</span>
-              <div className="bv2__dots" role="group" aria-label="Jump to a matchup">
-              {matchups.map(({ config }, dotIndex) => {
-                const done = Boolean(local.picks[config.id]);
-                const isCurrent = dotIndex === index;
-                return (
-                  <button
-                    type="button"
-                    key={config.id}
-                    className={`bv2__dot ${done ? 'is-done' : ''} ${isCurrent ? 'is-current' : ''}`}
-                    onClick={() => jumpTo(dotIndex)}
-                    aria-label={`Matchup ${dotIndex + 1}${done ? ', voted' : ''}`}
-                    aria-current={isCurrent ? 'step' : undefined}
-                  >
-                    <span />
-                  </button>
-                );
-              })}
-              </div>
-            </div>
-          </div>
           <div className="bv2__h2h">
             {[current.first, current.second].map((generation, optionIndex) => {
               const mine = selected === generation.id;
@@ -480,43 +478,26 @@ export const BracketVotingV2: React.FC = () => {
               const votes = optionIndex === 0 ? outcome.firstVotes : outcome.secondVotes;
               const leading = revealed && outcome.winner.id === generation.id;
               return (
-                <button
-                  type="button"
+                <VehicleMatchupCard
                   key={generation.id}
-                  className={`bv2__card ${mine ? 'is-mine' : ''} ${revealed && !mine ? 'is-other' : ''} ${leading ? 'is-leading' : ''}`}
-                  onClick={() => vote(generation.id)}
-                  disabled={revealed}
-                  aria-pressed={mine}
-                  aria-label={`Vote for Generation ${generation.generation}, ${generation.name}, ${generation.years}`}
-                >
-                  <span className="bv2__photo">
-                    {renderPhoto(generation)}
-                    <span className="bv2__photo-copy" aria-hidden="true">
-                      <span>Ford</span>
-                      <strong>Generation {generation.generation}</strong>
-                    </span>
-                    {!revealed && <span className="bv2__vote-cta">Vote Generation {generation.generation}</span>}
-                    {mine && (
-                      <span className="bv2__mine">
-                        <Check size={12} weight="bold" aria-hidden="true" />
-                        Your pick
-                      </span>
-                    )}
-                  </span>
-                  <span className="bv2__body">
-                    <span className="bv2__years">{generation.years}</span>
-                    {generation.fact && <span className="bv2__fact">{generation.fact}</span>}
-                    <span className={`bv2__result ${revealed ? 'is-visible' : ''}`} aria-hidden={!revealed}>
-                      <span className="bv2__track">
-                        <span className="bv2__fill" style={{ width: revealed ? `${percent}%` : '0%' }} />
-                      </span>
-                      <span className="bv2__result-row">
-                        <strong>{percent}%</strong>
-                        <small>{formatVotes(votes)} votes</small>
-                      </span>
-                    </span>
-                  </span>
-                </button>
+                  className={`bv2__match-card ${revealed && !mine ? 'is-other' : ''} ${leading ? 'is-leading' : ''}`}
+                  photoEyebrow="Ford F-Series"
+                  title={`Generation ${generation.generation}`}
+                  image={generation.image}
+                  imageAlt={generation.imageAlt || `${generation.years} Ford F-Series`}
+                  selected={revealed ? leading : mine}
+                  bannerLabel={mine ? 'Your Pick' : undefined}
+                  specs={[
+                    { label: 'Era', value: generation.name },
+                    { label: 'Model years', value: generation.years },
+                    { label: 'Bracket seed', value: `#${generation.seed}` },
+                  ]}
+                  description={generation.fact}
+                  result={revealed ? { percent, votes } : undefined}
+                  onVote={!revealed ? () => vote(generation.id) : undefined}
+                  voteLabel={`Vote for Generation ${generation.generation}`}
+                  ariaLabel={`Vote for Generation ${generation.generation}, ${generation.name}, ${generation.years}`}
+                />
               );
             })}
             <span className="bv2__vs" aria-hidden="true"><span>VS</span></span>
@@ -599,19 +580,25 @@ export const BracketVotingV2: React.FC = () => {
 
       {champion && (
         <div className="bv2__champion" role="status">
-          {champion.generation.image && (
-            <img src={champion.generation.image} alt={champion.generation.imageAlt || `Ford F-Series generation ${champion.generation.generation}`} />
-          )}
-          <div className="bv2__champion-copy">
-            <span className="bv2__champion-label">{champion.mine ? 'Champion · Your pick' : 'Champion'}</span>
-            <h3>Generation {champion.generation.generation}</h3>
-            <p className="bv2__champion-sub">{champion.generation.name} · {champion.generation.years}</p>
-            {champion.generation.fact && <p className="bv2__fact">{champion.generation.fact}</p>}
-            <strong>{champion.percent}% of {formatVotes(champion.total)} votes in the Final</strong>
-            <div className="bv2__champion-next">
-              <span>Next bracket coming soon.</span>
-              {reminderButton('next-bracket', 'Tell me when it starts')}
-            </div>
+          <VehicleMatchupCard
+            className="bv2__champion-card"
+            photoEyebrow="Ford F-Series"
+            title={`Generation ${champion.generation.generation}`}
+            image={champion.generation.image}
+            imageAlt={champion.generation.imageAlt || `${champion.generation.years} Ford F-Series`}
+            selected={champion.mine}
+            bannerLabel={champion.mine ? 'Champion · Your Pick' : 'Champion'}
+            specs={[
+              { label: 'Era', value: champion.generation.name },
+              { label: 'Model years', value: champion.generation.years },
+              { label: 'Bracket seed', value: `#${champion.generation.seed}` },
+            ]}
+            description={champion.generation.fact}
+            result={{ percent: champion.percent, votes: champion.total }}
+          />
+          <div className="bv2__champion-next">
+            <span>Next bracket coming soon.</span>
+            {reminderButton('next-bracket', 'Tell me when it starts')}
           </div>
         </div>
       )}
@@ -692,20 +679,34 @@ export const BracketVotingV2: React.FC = () => {
                 </h3>
                 <div className="bv2__modal-matches">
                   {round.roundStatus === 'scheduled' ? (
-                    <div className="bv2__modal-pending">Opens {formatDay(round.opensAt)}.</div>
+                    <div className="bv2__modal-pending">Pairings are set after the prior round closes.</div>
                   ) : round.resolved.map(({ config, first, second, result }) => (
                     <article className="bv2__modal-match" key={config.id}>
                       {[first, second].map((generation) => {
                         const win = result.winner.id === generation.id;
+                        const finalizedWinner = round.roundStatus === 'closed' && win;
+                        const currentLeader = round.roundStatus === 'open' && win && !result.tied;
+                        const tiedWhileOpen = round.roundStatus === 'open' && result.tied;
+                        const advancesOnTieBreak = round.roundStatus === 'closed' && result.tied && win;
                         const percent = generation.id === first.id ? result.firstPercent : result.secondPercent;
                         return (
-                          <div className={`bv2__modal-entry ${win ? 'is-winner' : ''} ${round.roundStatus === 'closed' && !win ? 'is-out' : ''}`} key={generation.id}>
+                          <div className={`bv2__modal-entry ${finalizedWinner ? 'is-winner' : ''} ${currentLeader ? 'is-leading' : ''} ${round.roundStatus === 'closed' && !win ? 'is-out' : ''}`} key={generation.id}>
                             {renderPhoto(generation)}
                             <span>
                               <strong>Gen {generation.generation} · {generation.years}</strong>
                               <small>{generation.name} · {percent}%</small>
                             </span>
-                            {local.picks[config.id] === generation.id && <span className="bv2__modal-pick">Pick</span>}
+                            {(local.picks[config.id] === generation.id || currentLeader || tiedWhileOpen || advancesOnTieBreak) && (
+                              <span className={`bv2__modal-pick ${currentLeader && !finalizedWinner ? 'is-leading' : ''}`}>
+                                {local.picks[config.id] === generation.id
+                                  ? 'Your pick'
+                                  : currentLeader
+                                    ? 'Ahead'
+                                    : tiedWhileOpen
+                                      ? 'Tied'
+                                      : 'Advances on seed'}
+                              </span>
+                            )}
                           </div>
                         );
                       })}

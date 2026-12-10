@@ -380,6 +380,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ disableNavDropdowns 
   const [indicatorLeft, setIndicatorLeft] = useState<number | null>(null);
   const [indicatorWidth, setIndicatorWidth] = useState<number | null>(null);
   const [contentLeft, setContentLeft] = useState<number | null>(null);
+  const dropdownCloseTimeoutRef = useRef<number | null>(null);
   // State to control the CSS transition class for the mega dropdown
   const [isDropdownVisible, setIsDropdownVisible] = useState(false);
 
@@ -1016,8 +1017,16 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ disableNavDropdowns 
     return /mt-brand-icon|mt40|mtavatar|motortrend/i.test(avatar);
   };
 
-  const handleNavHover = (label: string) => {
+  const handleNavClick = (label: string) => {
     if (disableNavDropdowns) return;
+    if (activeDropdown === label) {
+      closeDropdown();
+      return;
+    }
+    if (dropdownCloseTimeoutRef.current !== null) {
+      window.clearTimeout(dropdownCloseTimeoutRef.current);
+      dropdownCloseTimeoutRef.current = null;
+    }
     // Calculate position synchronously before showing dropdown to prevent jump
     const targetRef = label === 'News + Stories' ? newsStoriesNavRef :
                      label === 'Research Vehicles' ? researchVehiclesNavRef :
@@ -1069,20 +1078,24 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ disableNavDropdowns 
   };
 
   const closeDropdown = () => {
+    if (dropdownCloseTimeoutRef.current !== null) window.clearTimeout(dropdownCloseTimeoutRef.current);
     // Start exit animation
     setIsDropdownVisible(false);
     // Remove from DOM after animation completes (match CSS duration 200ms)
-    setTimeout(() => {
+    dropdownCloseTimeoutRef.current = window.setTimeout(() => {
       setActiveDropdown(null);
+      dropdownCloseTimeoutRef.current = null;
     }, 200);
   };
 
-  const handleNavLeave = () => {
-    if (disableNavDropdowns) return;
-    // Don't close dropdown - let the mega dropdown's mouse handlers manage it
-    // This prevents the dropdown from closing when moving from nav to dropdown
-    return;
-  };
+  useEffect(() => {
+    if (!activeDropdown) return;
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeDropdown();
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, [activeDropdown]);
 
   const handleSignOut = () => {
     // Clear user data and redirect to sign in
@@ -3203,7 +3216,7 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ disableNavDropdowns 
         }} ref={navMenuRef} id="global-main-navigation">
           {navigationItems.map((item) => {
             const isActive = isSectionActive(item);
-            const isHovered = hoveredNavItem === item.label || activeDropdown === item.label;
+            const isHovered = activeDropdown === item.label || hoveredNavItem === item.label;
 
             const navItemStyle: React.CSSProperties = {
               position: 'relative',
@@ -3225,6 +3238,12 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ disableNavDropdowns 
               borderRadius: 0,
               transition: 'all var(--transition-fast, 150ms ease-in-out)',
               backgroundColor: 'transparent'
+            };
+            const navButtonStyle: React.CSSProperties = {
+              ...navLinkStyle,
+              border: 0,
+              cursor: 'pointer',
+              appearance: 'none',
             };
 
             const navDropdownStyle: React.CSSProperties = {
@@ -3252,26 +3271,23 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ disableNavDropdowns 
                      item.label === 'Rankings + Awards' ? rankingsAwardsNavRef :
                      item.label === 'Buy + Sell' ? buySellNavRef : null}
                 style={navItemStyle}
-                onMouseEnter={() => {
-                  if (!disableNavDropdowns) {
-                    setHoveredNavItem(item.label);
-                    handleNavHover(item.label);
-                  }
-                }}
-                onMouseLeave={() => {
-                  if (!disableNavDropdowns) {
-                    setHoveredNavItem(null);
-                    handleNavLeave();
-                  }
-                }}
+                onMouseEnter={() => setHoveredNavItem(item.label)}
+                onMouseLeave={() => setHoveredNavItem(null)}
               >
-                <a
-                  href={item.href}
-                  style={navLinkStyle}
-                >
-                  {item.label}
-                  {!disableNavDropdowns && <Icon name="keyboard_arrow_down" size={16} style={{ transition: 'transform var(--transition-fast, 150ms ease-in-out)', transform: isHovered ? 'rotate(180deg)' : 'rotate(0deg)' }} />}
-                </a>
+                {disableNavDropdowns ? (
+                  <a href={item.href} style={navLinkStyle}>{item.label}</a>
+                ) : (
+                  <button
+                    type="button"
+                    style={navButtonStyle}
+                    aria-haspopup="true"
+                    aria-expanded={activeDropdown === item.label}
+                    onClick={() => handleNavClick(item.label)}
+                  >
+                    {item.label}
+                    <Icon name="keyboard_arrow_down" size={16} style={{ transition: 'transform var(--transition-fast, 150ms ease-in-out)', transform: isHovered ? 'rotate(180deg)' : 'rotate(0deg)' }} />
+                  </button>
+                )}
                 {!disableNavDropdowns && activeDropdown === item.label && item.subItems && !('hasMegaDropdown' in item && item.hasMegaDropdown) && (
                   <div style={navDropdownStyle}>
                     {item.subItems.map((subItem) => {
@@ -3367,37 +3383,6 @@ export const GlobalHeader: React.FC<GlobalHeaderProps> = ({ disableNavDropdowns 
                   ref={megaDropdownRef}
                   style={megaDropdownStyle}
                   data-nav-index={index}
-                  onMouseEnter={() => {
-                    setActiveDropdown(item.label);
-                  }}
-                  onMouseLeave={(e) => {
-                    const relatedTarget = e.relatedTarget;
-                    if (newsStoriesNavRef.current && relatedTarget instanceof Node && newsStoriesNavRef.current.contains(relatedTarget)) {
-                      return;
-                    }
-                    setTimeout(() => {
-                      if (megaDropdownRef.current) {
-                        const dropdownRect = megaDropdownRef.current.getBoundingClientRect();
-                        const mouseX = (e.nativeEvent as MouseEvent).clientX;
-                        const mouseY = (e.nativeEvent as MouseEvent).clientY;
-                        const isOverDropdown = mouseX >= dropdownRect.left && mouseX <= dropdownRect.right &&
-                                               mouseY >= dropdownRect.top && mouseY <= dropdownRect.bottom;
-                        if (!isOverDropdown) {
-                          let isOverNav = false;
-                          if (newsStoriesNavRef.current) {
-                            const navRect = newsStoriesNavRef.current.getBoundingClientRect();
-                            isOverNav = mouseX >= navRect.left && mouseX <= navRect.right &&
-                                       mouseY >= navRect.top && mouseY <= navRect.bottom;
-                          }
-                          if (!isOverNav) {
-                            closeDropdown();
-                          }
-                        }
-                      } else {
-                        closeDropdown();
-                      }
-                    }, 100);
-                  }}
                 >
                     <div style={megaDropdownContentStyle}>
                       {(item as any).megaDropdown.type === 'news' ? (

@@ -1,0 +1,158 @@
+.vehicle-matchup-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-neutrals-6);
+  border-radius: var(--border-radius-md-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-depth-2);
+}
+.vehicle-matchup-card--selected {
+  border-color: var(--color-primary-1);
+  box-shadow: inset 0 0 0 var(--border-radius-xs) var(--color-primary-1), var(--shadow-depth-2);
+}
+
+.vehicle-matchup-card__photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-neutrals-6);
+  color: inherit;
+  text-decoration: none;
+}
+.vehicle-matchup-card__photo img,
+.vehicle-matchup-card__photo-empty {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--color-neutrals-6);
+  transition: transform var(--transition-normal);
+}
+.vehicle-matchup-card__photo:hover img { transform: scale(1.025); }
+.vehicle-matchup-card__pick-banner {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  height: var(--spacing-4);
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary-1);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.vehicle-matchup-card__photo-label {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: var(--spacing-component-xs);
+  padding: var(--spacing-component-lg);
+  background: linear-gradient(0deg, var(--color-gradient-overlay-start), transparent);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  line-height: var(--line-height-tight);
+  text-shadow: var(--shadow-text-sm);
+}
+.vehicle-matchup-card__photo-label > span {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.vehicle-matchup-card__photo-label strong {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0;
+}
+
+.vehicle-matchup-card__body { padding: var(--spacing-component-lg); }
+.vehicle-matchup-card__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-component-sm);
+  padding-bottom: var(--spacing-component-sm);
+  border-bottom: 1px solid var(--color-neutrals-6);
+}
+.vehicle-matchup-card__rating-label { color: var(--color-neutrals-4); font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); text-transform: uppercase; }
+.vehicle-matchup-card__rating { display: flex; flex: none; align-items: baseline; color: var(--color-neutrals-1); }
+.vehicle-matchup-card__rating strong { font-size: var(--font-size-xl); line-height: 1; }
+.vehicle-matchup-card__rating span { margin-left: var(--spacing-component-xs); font-size: var(--font-size-xs); }
+
+.vehicle-matchup-card__specs { margin: 0; }
+.vehicle-matchup-card__specs > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-component-sm);
+  padding: var(--spacing-component-sm) 0;
+  border-bottom: 1px solid var(--color-neutrals-6);
+}
+.vehicle-matchup-card__specs dt { color: var(--color-neutrals-4); font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); text-transform: uppercase; }
+.vehicle-matchup-card__specs dd { margin: 0; color: var(--color-neutrals-2); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); text-align: right; }
+.vehicle-matchup-card__description { margin: var(--spacing-component-md) 0 0; color: var(--color-neutrals-4); font-size: var(--font-size-sm); line-height: 1.45; }
+
+.vehicle-matchup-card__vote {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--spacing-component-md);
+  padding: var(--spacing-component-sm) var(--spacing-component-md);
+  border: 1px solid var(--color-primary-1);
+  border-radius: var(--border-radius-sm);
+  background: var(--color-primary-1);
+  color: var(--color-white);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.vehicle-matchup-card__vote:hover { background: var(--color-neutrals-2); border-color: var(--color-neutrals-2); }
+.vehicle-matchup-card__vote:focus-visible,
+.vehicle-matchup-card__photo:focus-visible { outline: 2px solid var(--color-primary-1); outline-offset: 2px; }
+
+.vehicle-matchup-card__result-bar {
+  display: flex;
+  height: calc(var(--spacing-6) + var(--spacing-component-md));
+  margin-top: var(--spacing-component-md);
+  overflow: hidden;
+  border-radius: var(--border-radius-sm);
+  background: var(--color-neutrals-6);
+}
+.vehicle-matchup-card__result-fill {
+  display: flex;
+  min-width: calc(var(--spacing-6) + var(--spacing-component-sm));
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-neutrals-5);
+  color: var(--color-white);
+  transition: width var(--transition-normal);
+}
+.vehicle-matchup-card__result-fill strong { font-size: var(--font-size-base); font-weight: var(--font-weight-bold); }
+.vehicle-matchup-card__result-bar--selected .vehicle-matchup-card__result-fill { background: var(--color-primary-1); }
+.vehicle-matchup-card__result-meta { display: flex; justify-content: flex-end; margin-top: var(--spacing-component-xs); color: var(--color-neutrals-4); font-size: var(--font-size-xs); }
+.vehicle-matchup-card__details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-component-sm);
+  margin-top: var(--spacing-component-md);
+  color: var(--color-primary-1);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-decoration: underline;
+}
+.vehicle-matchup-card__details-link:hover { color: var(--color-neutrals-2); }
+.vehicle-matchup-card__details-link:focus-visible { outline: 2px solid var(--color-primary-1); outline-offset: 3px; }

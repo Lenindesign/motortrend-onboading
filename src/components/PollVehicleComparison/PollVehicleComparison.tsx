@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { VehicleMatchupCard } from '../VehicleMatchupCard/VehicleMatchupCard';
 import './PollVehicleComparison.css';
 
 type PollOptionId = 'bronco' | 'wrangler';
@@ -94,49 +94,27 @@ export const PollVehicleComparison: React.FC = () => {
         const vehicleUrl = `/vehicles/${vehicle.year}/${vehicle.make}/${vehicle.model}`;
 
         return (
-          <article className={`poll-vehicle-card ${pollState.selectedOption === vehicle.id ? 'poll-vehicle-card--selected' : ''}`} key={vehicle.id}>
-            <Link className="poll-vehicle-card__photo" to={vehicleUrl} aria-label={`View ${vehicle.year} ${vehicle.make} ${vehicle.model}`}>
-              <img src={vehicle.image} alt={vehicle.imageAlt} loading="lazy" />
-              {pollState.selectedOption === vehicle.id && <span className="poll-vehicle-card__pick-banner">Your Pick</span>}
-              <span className="poll-vehicle-card__photo-label">{vehicle.year} {vehicle.make} {vehicle.model}</span>
-            </Link>
-            <div className="poll-vehicle-card__body">
-              <div className="poll-vehicle-card__title-row">
-                <span className="poll-vehicle-card__rating-label">MotorTrend rating</span>
-                <div className="poll-vehicle-card__rating" aria-label={`MotorTrend rating ${vehicle.rating} out of 10`}>
-                  <strong>{vehicle.rating}</strong><span>/10</span>
-                </div>
-              </div>
-              <dl className="poll-vehicle-card__specs">
-                <div><dt>MSRP</dt><dd>{vehicle.msrp}</dd></div>
-                <div><dt>Powertrain</dt><dd>{vehicle.powertrain}</dd></div>
-                <div><dt>MPG (City/Hwy)</dt><dd>{vehicle.mpg}</dd></div>
-              </dl>
-              {pollState.selectedOption ? (
-                <>
-                <div
-                  className={`poll-vehicle-card__result-bar ${pollState.selectedOption === vehicle.id ? 'poll-vehicle-card__result-bar--selected' : ''}`}
-                  aria-label={`${percentageFor(vehicle.id)} percent of votes, ${(pollState.votes[vehicle.id] || 0).toLocaleString()} votes`}
-                >
-                  <span className="poll-vehicle-card__result-fill" style={{ width: `${percentageFor(vehicle.id)}%` }}>
-                    <strong>{percentageFor(vehicle.id)}%</strong>
-                  </span>
-                </div>
-                <Link className="poll-vehicle-card__details-link" to={vehicleUrl}>
-                  View {vehicle.year} {vehicle.make} {vehicle.model}
-                </Link>
-                </>
-              ) : (
-                <button
-                  className="poll-vehicle-card__vote"
-                  type="button"
-                  onClick={() => window.dispatchEvent(new CustomEvent('motortrend-poll-vote-request', { detail: vehicle.id }))}
-                >
-                  Vote for the {vehicle.make} {vehicle.model}
-                </button>
-              )}
-            </div>
-          </article>
+          <VehicleMatchupCard
+            key={vehicle.id}
+            className="poll-vehicle-card"
+            title={`${vehicle.year} ${vehicle.make} ${vehicle.model}`}
+            image={vehicle.image}
+            imageAlt={vehicle.imageAlt}
+            imageHref={vehicleUrl}
+            selected={pollState.selectedOption === vehicle.id}
+            bannerLabel={pollState.selectedOption === vehicle.id ? 'Your Pick' : undefined}
+            rating={vehicle.rating}
+            specs={[
+              { label: 'MSRP', value: vehicle.msrp },
+              { label: 'Powertrain', value: vehicle.powertrain },
+              { label: 'MPG (City/Hwy)', value: vehicle.mpg },
+            ]}
+            result={pollState.selectedOption ? { percent: percentageFor(vehicle.id), votes: pollState.votes[vehicle.id] || 0 } : undefined}
+            detailsHref={pollState.selectedOption ? vehicleUrl : undefined}
+            detailsLabel={`View ${vehicle.year} ${vehicle.make} ${vehicle.model}`}
+            onVote={!pollState.selectedOption ? () => window.dispatchEvent(new CustomEvent('motortrend-poll-vote-request', { detail: vehicle.id })) : undefined}
+            voteLabel={`Vote for the ${vehicle.make} ${vehicle.model}`}
+          />
         );
       })}
     </div>
